@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preguntas de sobremesa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1f56b5;--bg2:rgba(255,255,255,.17);--card:#fff;--ink:#18223a;--mut:#5a6580;--line:#e3e7f0;--soft:#eef1f7;--a:#e2492f;--b:#139a8a;--hi:#ffc928;--ok:#1f9d55;--ko:#d33a2c}
+@media(prefers-color-scheme:dark){:root{--bg:#0e2148;--bg2:rgba(255,255,255,.06);--card:#18203a;--ink:#eef1f8;--mut:#a8b1c9;--line:#2c3656;--soft:#232c4a}}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);
+background-image:linear-gradient(90deg,var(--bg2) 50%,transparent 50%),linear-gradient(var(--bg2) 50%,transparent 50%);background-size:64px 64px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;font-weight:800}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+input[type=text],textarea{width:100%;font-size:18px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,32px) max(16px,4vw)}
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;color:#fff;margin-bottom:clamp(14px,2.5vw,26px)}
+h1{font:800 clamp(30px,4.4vw,50px)/1.05 "Baloo 2",Nunito,sans-serif;margin:0;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.ghost{background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.55)}
+.panel{background:var(--card);border-radius:28px;padding:clamp(18px,3vw,36px);box-shadow:0 14px 0 rgba(0,0,0,.18)}
+.home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.home .panel{display:flex;flex-direction:column;gap:14px}
+.home h2{font-size:32px}
+.home p{margin:0;color:var(--mut)}
+.pri{background:var(--hi);color:#2b2100;font-size:18px;padding:12px 24px;box-shadow:0 5px 0 #c99700}
+.pri:active{transform:translateY(3px);box-shadow:0 2px 0 #c99700}
+.yes{background:var(--ok);color:#fff}.no{background:var(--ko);color:#fff}.soft{background:var(--soft)}
+.teams2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tpick{border:3px solid var(--line);background:var(--card);min-height:64px;font-size:19px}
+.tpick.A.sel{border-color:var(--a);background:var(--a);color:#fff}.tpick.B.sel{border-color:var(--b);background:var(--b);color:#fff}
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:stretch}
+.team{background:var(--card);border-radius:24px;padding:18px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 10px 0 rgba(0,0,0,.16);border:4px solid transparent;transition:transform .25s,border-color .25s;text-align:center}
+.team.on{border-color:var(--hi);transform:translateY(-4px)}
+.team input{text-align:center;font:800 clamp(18px,2vw,24px)/1.2 "Baloo 2",Nunito,sans-serif;border:2px dashed transparent;background:transparent;padding:4px 6px}
+.team input:hover{border-color:var(--line)}
+.tname{font:800 clamp(18px,2vw,24px)/1.2 "Baloo 2",Nunito,sans-serif}
+.score{font:800 clamp(56px,9vw,120px)/1 "Baloo 2",Nunito,sans-serif}
+.A .score,.A .tname{color:var(--a)}.B .score,.B .tname{color:var(--b)}
+.turn{font-weight:800;font-size:14px;color:var(--mut);min-height:22px}
+.team.on .turn{color:var(--ink)}
+.ppl{font-size:14px;color:var(--mut);line-height:1.35}
+.adj{display:flex;gap:8px;margin-top:auto}
+.adj button{background:var(--soft);min-width:52px;font-size:20px}
+.card{display:flex;flex-direction:column;gap:18px;min-height:420px}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;color:var(--mut);font-weight:800}
+.tag{padding:5px 14px;border-radius:999px;font-size:15px;background:#e8eefb;color:#1f56b5}
+.tag.fam{background:#fff1c7;color:#8a5a00}
+.who{font-size:15px}.who b{color:var(--ink)}
+.q{font:800 clamp(24px,3.4vw,42px)/1.15 "Baloo 2",Nunito,sans-serif;margin:0}
+.hint{color:var(--mut);margin:-6px 0 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--soft);font-size:clamp(17px,1.8vw,22px);padding:14px 16px;min-height:64px;border:3px solid transparent}
+.opt:disabled{opacity:1}
+.opt i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--mut);font-size:16px}
+.opt.ok{background:var(--ok);color:#fff}.opt.ok i{color:var(--ok)}
+.opt.ko{background:var(--ko);color:#fff}.opt.ko i{color:var(--ko)}
+.opt.dim{opacity:.45}
+.ans{border-radius:18px;padding:14px 18px;background:var(--soft);font-size:clamp(18px,1.9vw,23px);font-weight:700}
+.ans small{display:block;color:var(--mut);font-size:14px;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;align-items:center}
+.res{font-weight:800;font-size:20px}.res.good{color:var(--ok)}.res.bad{color:var(--ko)}
+.wait{font-weight:800;color:var(--mut);font-size:18px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:clamp(16px,2.5vw,26px);justify-content:center}
+.dots span{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.5)}
+.dots .f{border-radius:5px}
+.dots .A{background:var(--a);border-color:#fff}.dots .B{background:var(--b);border-color:#fff}.dots .x{background:rgba(0,0,0,.25)}
+.dots .now{outline:3px solid var(--hi);outline-offset:2px}
+.win{text-align:center;align-items:center;justify-content:center}
+.win h2{font-size:clamp(34px,5vw,58px)}
+.win p{font-size:20px;margin:0;color:var(--mut)}
+.lobby{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 24px;align-items:center;margin-top:clamp(16px,2.5vw,26px)}
+.qr{background:#fff;padding:10px;border-radius:16px;width:180px;height:180px}
+.qr svg,.qr img{width:100%;height:100%;display:block}
+.code{font:800 clamp(40px,6vw,64px)/1 "Baloo 2",Nunito,sans-serif;letter-spacing:.08em;color:var(--ink)}
+.link{word-break:break-all;color:var(--mut);font-size:15px}
+.status{color:#fff;text-align:center;font-size:15px;margin:10px 0 0;opacity:.92}
+.mini{display:flex;gap:10px;margin-bottom:14px}
+.mini .team{flex:1;padding:10px;box-shadow:0 6px 0 rgba(0,0,0,.16)}
+.mini .score{font-size:44px}
+.me{color:#fff;text-align:center;margin:0 0 12px;font-weight:800}
+dialog{border:0;border-radius:24px;padding:0;width:min(760px,94vw);max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(10,20,45,.6)}
+.dlg{padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:12px}
+.dlg p{margin:0;color:var(--mut)}
+.fq{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px;padding:12px;border-radius:16px;background:var(--soft)}
+.fq label{font-size:14px;font-weight:800;color:var(--mut);display:block;margin-bottom:3px}
+.fq textarea,.fq input{font-size:16px}
+[hidden]{display:none!important}
+@media(max-width:900px){.game{grid-template-columns:repeat(2,minmax(0,1fr))}.game .card{grid-column:1/-1;order:3}.score{font-size:60px}}
+@media(max-width:640px){.home,.opts,.fq{grid-template-columns:minmax(0,1fr)}.card{min-height:0}.lobby{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Preguntas de sobremesa</h1>
+<div class="tools" id="tools" hidden>
+<button class="ghost" id="bEdit" type="button">Preguntas de la familia</button>
+<button class="ghost" id="bUndo" type="button">Deshacer</button>
+<button class="ghost" id="bNew" type="button">Nueva partida</button>
+</div>
+</header>
+
+<section id="vHome" class="home">
+<div class="panel">
+<h2>Presentar la partida</h2>
+<p>Para el móvil, la tablet o la tele que hace de pantalla principal. Crea una sala y muestra el código para que los demás entren.</p>
+<button class="pri" id="bHost" type="button" style="margin-top:auto">Crear sala</button>
+</div>
+<form class="panel" id="fJoin">
+<h2>Unirme a una partida</h2>
+<label for="jCode"><b>Código de la sala</b></label>
+<input type="text" id="jCode" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="Por ejemplo, KXMP">
+<label for="jName"><b>Tu nombre</b></label>
+<input type="text" id="jName" maxlength="20" autocomplete="off">
+<b>Tu equipo</b>
+<div class="teams2"><button type="button" class="tpick A sel" data-t="A">Equipo 1</button><button type="button" class="tpick B" data-t="B">Equipo 2</button></div>
+<button class="pri" type="submit">Entrar</button>
+<p id="jMsg"></p>
+</form>
+</section>
+
+<section id="vHost" hidden>
+<main class="game">
+<section class="team A" id="tA"><input id="nA" aria-label="Nombre del equipo 1" maxlength="24"><div class="score" id="sA">0</div><div class="turn" id="wA"></div><div class="ppl" id="pA"></div><div class="adj"><button type="button" data-adj="A,-1" aria-label="Restar un punto">−</button><button type="button" data-adj="A,1" aria-label="Sumar un punto">+</button></div></section>
+<section class="panel card" id="card" aria-live="polite"></section>
+<section class="team B" id="tB"><input id="nB" aria-label="Nombre del equipo 2" maxlength="24"><div class="score" id="sB">0</div><div class="turn" id="wB"></div><div class="ppl" id="pB"></div><div class="adj"><button type="button" data-adj="B,-1" aria-label="Restar un punto">−</button><button type="button" data-adj="B,1" aria-label="Sumar un punto">+</button></div></section>
+</main>
+<div class="dots" id="dots"></div>
+<div class="panel lobby" id="lobby">
+<div class="qr" id="qr"></div>
+<div><div>Código de la sala</div><div class="code" id="code">····</div><p class="link" id="link"></p><div class="row"><button class="soft" id="bCopy" type="button">Copiar enlace</button><button class="soft" id="bHideLobby" type="button">Ocultar</button></div></div>
+</div>
+<p class="status" id="hStat">Conectando…</p>
+</section>
+
+<section id="vPlay" hidden>
+<p class="me" id="me"></p>
+<div class="mini"><div class="team A" id="mA"><div class="tname" id="mnA"></div><div class="score" id="msA">0</div></div><div class="team B" id="mB"><div class="tname" id="mnB"></div><div class="score" id="msB">0</div></div></div>
+<section class="panel card" id="pcard" aria-live="polite"><p class="wait">Conectando con la sala…</p></section>
+<div class="dots" id="pdots"></div>
+<div class="row" style="justify-content:center;margin-top:14px"><button class="ghost" id="bSwap" type="button">Cambiar de equipo</button><button class="ghost" id="bLeave" type="button">Salir</button></div>
+<p class="status" id="pStat"></p>
+</section>
+</div>
+
+<dialog id="dlg">
+<form class="dlg" id="fForm" method="dialog">
+<h2>Preguntas de la familia</h2>
+<p>Se guardan solo en este dispositivo y se envían a los jugadores durante la partida. La respuesta es opcional: si la dejas en blanco, el presentador decide si vale.</p>
+<div id="fList"></div>
+<div class="row"><button class="pri" type="submit">Guardar</button><button class="soft" type="button" id="fClose">Cancelar</button></div>
+</form>
+</dialog>
+
+<script src="peerjs.min.js"></script>
+<script src="qrcode.js"></script>
+<script>
+{
+const GEN=[
+{q:"¿Cuál es el río más largo de la península ibérica?",o:["Ebro","Tajo","Duero","Guadalquivir"],c:1,cat:"Geografía"},
+{q:"¿Cuántas patas tiene una araña?",o:["6","8","10","12"],c:1,cat:"Naturaleza"},
+{q:"¿Qué planeta es conocido como el planeta rojo?",o:["Venus","Júpiter","Marte","Saturno"],c:2,cat:"Ciencia"},
+{q:"¿Quién pintó «Las Meninas»?",o:["Goya","El Greco","Murillo","Velázquez"],c:3,cat:"Arte"},
+{q:"¿Cuál es la capital de Australia?",o:["Sídney","Canberra","Melbourne","Perth"],c:1,cat:"Geografía"},
+{q:"¿Cuántos jugadores de cada equipo hay en el campo en un partido de fútbol?",o:["9","10","11","12"],c:2,cat:"Deporte"},
+{q:"¿En qué año llegó Cristóbal Colón a América?",o:["1492","1512","1453","1500"],c:0,cat:"Historia"},
+{q:"¿Cuál es el océano más grande del planeta?",o:["Atlántico","Índico","Ártico","Pacífico"],c:3,cat:"Geografía"},
+{q:"¿Quién escribió «Don Quijote de la Mancha»?",o:["Lope de Vega","Miguel de Cervantes","Quevedo","Calderón de la Barca"],c:1,cat:"Literatura"},
+{q:"¿Cuál es el animal terrestre más rápido?",o:["León","Caballo","Guepardo","Gacela"],c:2,cat:"Naturaleza"},
+{q:"¿Cuántos días tiene un año bisiesto?",o:["364","365","366","367"],c:2,cat:"Curiosidades"},
+{q:"¿Qué instrumento tiene normalmente 88 teclas?",o:["Acordeón","Piano","Órgano","Clavicordio"],c:1,cat:"Música"},
+{q:"¿Cuál es el ingrediente principal del guacamole?",o:["Tomate","Aguacate","Pimiento","Cebolla"],c:1,cat:"Cocina"},
+{q:"¿Cuál es la montaña más alta de España?",o:["Mulhacén","Aneto","Teide","Veleta"],c:2,cat:"Geografía"},
+{q:"¿En qué continente está Egipto?",o:["Asia","África","Europa","Oceanía"],c:1,cat:"Geografía"},
+{q:"¿Cuántos lados tiene un hexágono?",o:["5","6","7","8"],c:1,cat:"Matemáticas"},
+{q:"¿Qué ciudad es conocida como «la Ciudad de la Luz»?",o:["Roma","Viena","París","Londres"],c:2,cat:"Geografía"},
+{q:"¿Qué metal tiene el símbolo químico Au?",o:["Plata","Oro","Aluminio","Cobre"],c:1,cat:"Ciencia"},
+{q:"¿Cuántas uvas se comen en España con las campanadas de Nochevieja?",o:["10","12","7","24"],c:1,cat:"Tradiciones"},
+{q:"¿Cuántos colores se distinguen tradicionalmente en el arcoíris?",o:["5","6","7","9"],c:2,cat:"Ciencia"},
+{q:"¿Cuál es el hueso más largo del cuerpo humano?",o:["Húmero","Tibia","Fémur","Peroné"],c:2,cat:"Cuerpo humano"},
+{q:"¿Cuántos minutos son una hora y media?",o:["60","80","90","150"],c:2,cat:"Matemáticas"},
+{q:"¿Qué gas necesitamos respirar para vivir?",o:["Nitrógeno","Oxígeno","Helio","Dióxido de carbono"],c:1,cat:"Ciencia"},
+{q:"¿Cuál es la capital de Portugal?",o:["Oporto","Coímbra","Lisboa","Faro"],c:2,cat:"Geografía"},
+{q:"¿Cuántos corazones tiene un pulpo?",o:["1","2","3","4"],c:2,cat:"Naturaleza"}
+];
+const FAM_AT=[3,9,15,21,27];
+const FAM_DEF=[
+{q:"¿Dónde fuimos de vacaciones el verano pasado?",a:""},
+{q:"¿Qué plato no falta nunca en esta casa cuando hay celebración?",a:""},
+{q:"¿Quién de la familia es el que más tarda en arreglarse para salir?",a:""},
+{q:"¿Qué canción o grupo suena más en el coche familiar?",a:""},
+{q:"¿Quién cocina mejor de la familia, según la mayoría de la mesa?",a:""}
+];
+const PO=Object.assign({debug:0},(()=>{try{return JSON.parse(localStorage.getItem("sobremesa.peeropts"))}catch(e){return null}})()||{});
+const NF=FAM_DEF.length,N=GEN.length+NF,L="ABCD",PFX="sobremesa-fam-v1-";
+const order=[];{let g=0,f=0;for(let i=0;i<N;i++)order.push(FAM_AT.includes(i)?{t:"f",i:f++}:{t:"g",i:g++})}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const show=v=>{["vHome","vHost","vPlay"].forEach(x=>$(x).hidden=x!==v);$("tools").hidden=v!=="vHost"};
+const team=i=>i%2===0?"A":"B";
+const baseUrl=()=>location.href.split("#")[0];
+const clean=s=>String(s??"").slice(0,40);
+
+/* ---------- Pantalla de una pregunta (común a presentador y jugador) ---------- */
+function viewOf(st,fam,forHost){
+ const v={nA:st.nA,nB:st.nB,sA:st.sA,sB:st.sB,i:st.i,res:st.res,phase:st.phase,pick:st.pick,by:st.by,shown:st.shown,N};
+ if(st.i<N){const o=order[st.i];
+  if(o.t==="g"){const g=GEN[o.i];v.q={t:"g",q:g.q,o:g.o,cat:g.cat};if(st.phase==="done"||forHost)v.q.c=g.c}
+  else{const f=fam[o.i]||FAM_DEF[o.i];v.q={t:"f",q:f.q,has:!!(f.a||"").trim()};if(st.shown||st.phase==="done"||forHost)v.q.a=f.a}}
+ return v;
+}
+function cardHtml(v,role,myTeam){
+ const nm=t=>v["n"+t]||(t==="A"?"Equipo 1":"Equipo 2");
+ if(v.i>=v.N){const w=v.sA===v.sB?null:(v.sA>v.sB?"A":"B");
+  return {cls:"win",h:`<p>Fin de la partida · ${v.sA} a ${v.sB}</p><h2>${w?"¡Gana "+esc(nm(w))+"!":"¡Empate!"}</h2><p>${w?"Enhorabuena al equipo ganador. El otro friega los platos.":"Desempatad con una pregunta inventada en el momento."}</p>`+(role==="host"?`<div class="row" style="justify-content:center"><button class="pri" type="button" data-act="again">Jugar otra vez</button></div>`:"")}}
+ const t=team(v.i),q=v.q,done=v.phase==="done",mine=role==="host"||myTeam===t;
+ let h=`<div class="meta"><span class="tag${q.t==="f"?" fam":""}">${q.t==="f"?"Sobre la familia":esc(q.cat)}</span><span class="who">Pregunta ${v.i+1} de ${v.N} · Responde <b>${esc(nm(t))}</b></span></div><h2 class="q">${esc(q.q)}</h2>`;
+ if(q.t==="g"){
+  const canPick=!done&&mine;
+  h+=`<div class="opts">${q.o.map((x,k)=>{let c="opt";if(done){c+=k===q.c?" ok":k===v.pick?" ko":" dim"}return `<button type="button" class="${c}" data-opt="${k}" ${canPick?"":"disabled"}><i>${L[k]}</i><span>${esc(x)}</span></button>`}).join("")}</div>`;
+  if(done){const ok=v.pick===q.c;h+=`<div class="row"><span class="res ${ok?"good":"bad"}">${ok?"¡Correcto! Punto para "+esc(nm(t)):"Fallo. Era "+esc(q.o[q.c])}${v.by?" · respondió "+esc(v.by):""}</span>${role==="host"?`<button class="pri" type="button" data-act="next" style="margin-left:auto">Siguiente</button>`:""}</div>`}
+  else h+=`<div class="row">${role==="host"?`<span class="wait">Esperando a que ${esc(nm(t))} responda desde su móvil (o pulsa tú la opción)</span><button class="soft" type="button" data-act="skip" style="margin-left:auto">Saltar</button>`:mine?`<span class="wait">¡Os toca! Poneos de acuerdo y pulsad una opción.</span>`:`<span class="wait">Le toca a ${esc(nm(t))}. Atentos por si fallan.</span>`}</div>`;
+ }else{
+  const r=v.res[v.i];
+  if(done)h+=(q.a?`<div class="ans"><small>Respuesta</small>${esc(q.a)}</div>`:"")+`<div class="row"><span class="res ${r===t?"good":"bad"}">${r===t?"Punto para "+esc(nm(t)):"Sin punto esta vez"}</span>${role==="host"?`<button class="pri" type="button" data-act="next" style="margin-left:auto">Siguiente</button>`:""}</div>`;
+  else if(role==="host"){
+   if(q.has&&!v.shown)h+=`<p class="hint">El equipo responde en voz alta. Solo tú ves la respuesta: ${esc(q.a)}</p><div class="row"><button class="pri" type="button" data-act="show">Mostrar respuesta a todos</button><button class="soft" type="button" data-act="skip">Saltar</button></div>`;
+   else h+=(q.a?`<div class="ans"><small>Respuesta</small>${esc(q.a)}</div>`:`<p class="hint">El equipo responde en voz alta y la mesa decide si vale.</p>`)+`<div class="row"><button class="yes" type="button" data-act="yes">Han acertado</button><button class="no" type="button" data-act="no">Han fallado</button><button class="soft" type="button" data-act="skip">Saltar</button></div>`;
+  }else h+=(v.shown&&q.a?`<div class="ans"><small>Respuesta</small>${esc(q.a)}</div>`:`<p class="hint">${mine?"¡Os toca! Responded en voz alta.":"Le toca a "+esc(nm(t))+". Responden en voz alta."}</p>`)+`<div class="row"><span class="wait">El presentador decide si vale.</span></div>`;
+ }
+ return {cls:"",h};
+}
+function dotsHtml(v){return order.map((o,k)=>{const r=v.res[k];return `<span class="${o.t==="f"?"f ":""}${r==="A"||r==="B"?r:r==="x"?"x":""}${k===v.i?" now":""}"></span>`}).join("")}
+
+/* ---------- Presentador ---------- */
+const KH="sobremesa.host.v1",KF="sobremesa.fam.v1";
+let H=null;
+function startHost(){
+ show("vHost");
+ let fam=ld(KF);if(!Array.isArray(fam)||fam.length!==NF)fam=FAM_DEF.map(x=>({...x}));
+ const fresh=code=>({code,nA:"Equipo Sol",nB:"Equipo Luna",sA:0,sB:0,i:0,res:Array(N).fill(null),phase:"ask",pick:null,by:"",shown:false});
+ let saved=ld(KH);
+ let st=saved&&saved.st&&Array.isArray(saved.st.res)&&saved.st.res.length===N?saved.st:fresh(Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random()*24)]).join(""));
+ let hist=[],players={};
+ const conns=new Map();
+ const save=()=>sv(KH,{st});
+ const push=()=>{hist.push(JSON.stringify(st));if(hist.length>60)hist.shift()};
+ const score=(t,d)=>{st["s"+t]=Math.max(0,st["s"+t]+d)};
+ const nm=t=>st["n"+t]||(t==="A"?"Equipo 1":"Equipo 2");
+ function broadcast(){const v=viewOf(st,fam,false);const ps=Object.values(players).filter(p=>p.on).map(p=>({n:p.n,t:p.t}));for(const c of conns.values())if(c.open)try{c.send({t:"state",v,ps})}catch(e){}}
+ function render(){
+  $("sA").textContent=st.sA;$("sB").textContent=st.sB;
+  ["A","B"].forEach(t=>{if(document.activeElement!==$("n"+t))$("n"+t).value=st["n"+t]});
+  const over=st.i>=N,t=team(st.i);
+  ["A","B"].forEach(x=>{$("t"+x).classList.toggle("on",!over&&t===x);$("w"+x).textContent=!over&&t===x?"Le toca responder":"";
+   const ps=Object.values(players).filter(p=>p.on&&p.t===x).map(p=>p.n);$("p"+x).textContent=ps.length?ps.join(", "):"Nadie conectado"});
+  const v=viewOf(st,fam,true),c=cardHtml(v,"host");$("card").className="panel card "+c.cls;$("card").innerHTML=c.h;
+  $("dots").innerHTML=dotsHtml(v);
+  $("bUndo").disabled=!hist.length;
+  save();broadcast();
+ }
+ function next(){push();st.i++;st.phase="ask";st.pick=null;st.by="";st.shown=false}
+ function act(a){const t=team(st.i);
+  if(a==="next")next();
+  else if(a==="skip"){push();st.res[st.i]="x";st.i++;st.phase="ask";st.pick=null;st.by="";st.shown=false}
+  else if(a==="show")st.shown=true;
+  else if(a==="yes"){push();score(t,1);st.res[st.i]=t;st.phase="done"}
+  else if(a==="no"){push();st.res[st.i]="x";st.phase="done"}
+  else if(a==="again"){const k={code:st.code,nA:st.nA,nB:st.nB};st=fresh(st.code);Object.assign(st,k);hist=[]}
+  render();
+ }
+ function pick(k,by){if(st.i>=N||st.phase!=="ask"||order[st.i].t!=="g")return;const g=GEN[order[st.i].i],t=team(st.i);
+  push();st.pick=k;st.by=by||"";st.phase="done";if(k===g.c){score(t,1);st.res[st.i]=t}else st.res[st.i]="x";render()}
+ $("card").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.opt!=null)pick(+b.dataset.opt,"");else if(b.dataset.act)act(b.dataset.act)});
+ document.querySelectorAll("[data-adj]").forEach(b=>b.addEventListener("click",()=>{const[t,d]=b.dataset.adj.split(",");push();score(t,+d);render()}));
+ ["A","B"].forEach(t=>$("n"+t).addEventListener("input",e=>{st["n"+t]=clean(e.target.value);render()}));
+ $("bUndo").addEventListener("click",()=>{const h=hist.pop();if(h){st=JSON.parse(h);render()}});
+ let armed=0;$("bNew").addEventListener("click",()=>{if(Date.now()-armed<3000){armed=0;$("bNew").textContent="Nueva partida";act("again")}else{armed=Date.now();$("bNew").textContent="¿Seguro? Pulsa otra vez";setTimeout(()=>{$("bNew").textContent="Nueva partida"},3000)}});
+ $("bHideLobby").addEventListener("click",()=>{const l=$("lobby");const h=l.classList.toggle("min");$("qr").hidden=h;$("link").hidden=h;$("bHideLobby").textContent=h?"Mostrar QR":"Ocultar"});
+ const dlg=$("dlg");
+ $("bEdit").addEventListener("click",()=>{$("fList").innerHTML=fam.map((f,k)=>`<div class="fq"><div><label for="fq${k}">Pregunta ${k+1}</label><textarea id="fq${k}" rows="2">${esc(f.q)}</textarea></div><div><label for="fa${k}">Respuesta</label><input type="text" id="fa${k}" value="${esc(f.a)}" placeholder="La mesa decide"></div></div>`).join("");try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}});
+ $("fClose").addEventListener("click",()=>dlg.close());
+ $("fForm").addEventListener("submit",e=>{e.preventDefault();fam=fam.map((f,k)=>({q:$("fq"+k).value.trim()||FAM_DEF[k].q,a:$("fa"+k).value.trim()}));sv(KF,fam);dlg.close();render()});
+ const link=baseUrl()+"#sala-"+st.code;
+ $("code").textContent=st.code;$("link").textContent=link;
+ $("bCopy").addEventListener("click",()=>{navigator.clipboard?.writeText(link).then(()=>{$("bCopy").textContent="Copiado"},()=>{$("bCopy").textContent="Cópialo de arriba"})});
+ try{const qr=qrcode(0,"M");qr.addData(link);qr.make();$("qr").innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){$("qr").hidden=true}
+ let peer,tries=0;
+ function connect(){
+  if(typeof Peer==="undefined"){$("hStat").textContent="No se pudo cargar el sistema de conexión. Revisa internet y recarga.";return}
+  peer=new Peer(PFX+st.code,PO);
+  peer.on("open",()=>{tries=0;$("hStat").textContent="Sala abierta. Que los demás entren con el código o el QR."});
+  peer.on("connection",c=>{
+   c.on("open",()=>{conns.set(c.peer,c);broadcast()});
+   c.on("data",m=>{if(!m||typeof m!=="object")return;
+    if(m.t==="join"){players[c.peer]={n:clean(m.n)||"Jugador",t:m.tm==="B"?"B":"A",on:true};render()}
+    else if(m.t==="pick"){const p=players[c.peer];if(p&&p.t===team(st.i)&&Number.isInteger(m.k)&&m.k>=0&&m.k<4)pick(m.k,p.n)}});
+   const gone=()=>{conns.delete(c.peer);if(players[c.peer])players[c.peer].on=false;render()};
+   c.on("close",gone);c.on("error",gone);
+  });
+  peer.on("disconnected",()=>{$("hStat").textContent="Reconectando…";setTimeout(()=>{try{peer.reconnect()}catch(e){}},1500)});
+  peer.on("error",e=>{
+   if(e.type==="unavailable-id"&&tries<6){tries++;$("hStat").textContent="Recuperando la sala…";peer.destroy();setTimeout(connect,4000)}
+   else if(e.type==="unavailable-id"){st.code=Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random()*24)]).join("");save();location.reload()}
+   else if(e.type==="network"||e.type==="server-error"||e.type==="socket-error"){$("hStat").textContent="Sin conexión con el servidor. Reintentando…";setTimeout(()=>{try{peer.reconnect()}catch(x){}},3000)}
+  });
+ }
+ render();connect();
+}
+
+/* ---------- Jugador ---------- */
+const KP="sobremesa.player.v1";
+let selTeam="A";
+document.querySelectorAll(".tpick").forEach(b=>b.addEventListener("click",()=>{selTeam=b.dataset.t;document.querySelectorAll(".tpick").forEach(x=>x.classList.toggle("sel",x===b))}));
+function startPlayer(code,name,tm){
+ show("vPlay");sv(KP,{code,name,tm});
+ let conn=null,peer=null,last=null,myTeam=tm,alive=false;
+ const stat=s=>$("pStat").textContent=s;
+ function render(){
+  if(!last)return;const v=last.v,nm=t=>v["n"+t]||(t==="A"?"Equipo 1":"Equipo 2");
+  $("me").textContent=name+" · "+nm(myTeam);
+  ["A","B"].forEach(t=>{$("mn"+t).textContent=nm(t);$("ms"+t).textContent=v["s"+t];$("m"+t).classList.toggle("on",v.i<v.N&&team(v.i)===t)});
+  const c=cardHtml(v,"player",myTeam);$("pcard").className="panel card "+c.cls;$("pcard").innerHTML=c.h;$("pdots").innerHTML=dotsHtml(v);
+  $("bSwap").textContent="Pasarme a "+nm(myTeam==="A"?"B":"A");
+ }
+ function join(){try{conn.send({t:"join",n:name,tm:myTeam})}catch(e){}}
+ function open(){
+  if(typeof Peer==="undefined"){stat("No se pudo cargar el sistema de conexión. Revisa internet y recarga.");return}
+  stat("Conectando con la sala "+code+"…");
+  peer=new Peer(PO);
+  peer.on("open",()=>{
+   conn=peer.connect(PFX+code,{reliable:true});
+   const to=setTimeout(()=>{if(!alive)stat("No encuentro la sala "+code+". ¿Está abierta en la pantalla del presentador? Reintentando…")},8000);
+   conn.on("open",()=>{alive=true;clearTimeout(to);stat("Conectado a la sala "+code);join()});
+   conn.on("data",m=>{if(m&&m.t==="state"&&m.v){last=m;render()}});
+   conn.on("close",()=>{alive=false;stat("Se ha perdido la conexión. Reintentando…");retry()});
+   conn.on("error",()=>{alive=false;retry()});
+  });
+  peer.on("error",e=>{alive=false;if(e.type==="peer-unavailable")stat("No encuentro la sala "+code+". Reintentando…");else stat("Problema de conexión. Reintentando…");retry()});
+ }
+ let rt=null;function retry(){if(rt)return;rt=setTimeout(()=>{rt=null;try{peer&&peer.destroy()}catch(e){}open()},3000)}
+ $("pcard").addEventListener("click",e=>{const b=e.target.closest("button[data-opt]");if(!b||b.disabled||!alive)return;try{conn.send({t:"pick",k:+b.dataset.opt})}catch(x){}document.querySelectorAll("#pcard .opt").forEach(x=>x.disabled=true)});
+ $("bSwap").addEventListener("click",()=>{myTeam=myTeam==="A"?"B":"A";sv(KP,{code,name,tm:myTeam});join();render()});
+ $("bLeave").addEventListener("click",()=>{try{localStorage.removeItem(KP)}catch(e){}try{peer&&peer.destroy()}catch(e){}location.hash="";location.reload()});
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!alive)retry()});
+ open();
+}
+
+/* ---------- Arranque ---------- */
+{
+ const h=location.hash.slice(1);
+ if(h.startsWith("fam=")){try{const b=h.slice(4).replace(/-/g,"+").replace(/_/g,"/");const j=JSON.parse(decodeURIComponent(escape(atob(b))));if(Array.isArray(j)&&j.length===NF)sv(KF,j.map(x=>({q:String(x.q||"").slice(0,200),a:String(x.a||"").slice(0,200)})))}catch(e){}history.replaceState(null,"",baseUrl())}
+ const p=ld(KP),hc=(h.match(/^sala-([A-Z]{4})$/i)||[])[1];
+ if(hc)$("jCode").value=hc.toUpperCase();
+ if(p){$("jName").value=p.name||"";selTeam=p.tm==="B"?"B":"A";document.querySelectorAll(".tpick").forEach(x=>x.classList.toggle("sel",x.dataset.t===selTeam))}
+ const hs=ld(KH);
+ $("bHost").addEventListener("click",()=>startHost());
+ $("fJoin").addEventListener("submit",e=>{e.preventDefault();const c=$("jCode").value.trim().toUpperCase(),n=$("jName").value.trim();
+  if(!/^[A-Z]{4}$/.test(c)){$("jMsg").textContent="El código tiene 4 letras.";return}
+  if(!n){$("jMsg").textContent="Escribe tu nombre.";return}
+  startPlayer(c,clean(n),selTeam)});
+ if(p&&p.code&&(!hc||hc.toUpperCase()===p.code))startPlayer(p.code,p.name,p.tm);
+ else if(hc)$("jName").focus();
+ if(hs&&!p&&!hc)$("bHost").textContent="Volver a mi sala "+(hs.st?.code||"");
+}
+}
+</script>
+</body>
+</html>
